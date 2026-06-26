@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rasa & Bara — Modern Indonesian Charcoal Grill</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: {
+                            light: '#FDFBF7',
+                            medium: '#F5EBE0',
+                            dark: '#EFE5D9'
+                        },
+                        brandRed: {
+                            DEFAULT: '#B8001F',
+                            dark: '#8A0014',
+                            light: '#E22B43'
+                        },
+                        charcoal: '#2C2523'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth Custom Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        /* Custom scrollbar for menu modal */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #FDFBF7;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #B8001F;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-[#FDFBF7] text-[#2D2926] font-sans h-screen flex items-center justify-center overflow-hidden p-4 md:p-6 select-none">
+
+    <!-- Ambient Grid Background Grid -->
+    <div class="absolute inset-0 bg-[radial-gradient(#E5D3C0_1.5px,transparent_1.5px)] [background-size:24px_24px] opacity-40 pointer-events-none"></div>
+
+    <!-- Main Card Container -->
+    <div class="relative w-full max-w-[400px] h-[90vh] max-h-[760px] bg-[#FDFBF7] border-2 border-brandRed rounded-[2.5rem] shadow-2xl p-6 md:p-8 flex flex-col justify-between animate-fade-in overflow-hidden">
+        
+        <!-- Premium Fine-Line Inner Borders -->
+        <div class="absolute inset-2.5 border border-brandRed/20 rounded-[2.2rem] pointer-events-none"></div>
+        <div class="absolute inset-3 border border-brandRed/5 rounded-[2.1rem] pointer-events-none"></div>
+
+        <!-- Header / Hero Section (Crimson Kitchen aesthetic) -->
+        <div class="text-center mt-2 z-10 flex flex-col items-center">
+            <!-- Solid Red Icon Circle -->
+            <div class="w-16 h-16 bg-brandRed rounded-full flex items-center justify-center mb-2 shadow-md text-white">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+                </svg>
+            </div>
+            
+            <h1 class="font-serif text-3xl font-extrabold tracking-tight text-brandRed">RASA & BARA</h1>
+            <p class="text-[10px] uppercase tracking-[0.2em] font-semibold opacity-70 mt-1">Autentik • Modern • Minimalis</p>
+        </div>
+
+        <!-- Buttons Section -->
+        <div class="space-y-4 my-3 z-10 flex-1 flex flex-col justify-center">
+            
+            <!-- LIHAT MENU (Primary Button) -->
+            <button onclick="openMenu()" class="group flex items-center justify-between bg-brandRed text-white py-4.5 px-8 rounded-full shadow-lg transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer">
+                <span class="flex items-center gap-2">
+                    <svg class="w-5 h-5 opacity-90" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
+                        <path d="M6 6h10M6 10h10"/>
+                    </svg>
+                    <span class="text-xs font-extrabold uppercase tracking-widest">LIHAT MENU UTAMA</span>
+                </span>
+                <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m9 18 6-6-6-6"/>
+                </svg>
+            </button>
+
+            <!-- Grid for auxiliary buttons -->
+            <div class="grid grid-cols-2 gap-3">
+                <!-- WHATSAPP -->
+                <a href="#" class="flex items-center justify-center space-x-2 border-2 border-brandRed text-brandRed py-3 rounded-full font-bold text-xs transition-all hover:bg-brandRed hover:text-white cursor-pointer">
+                    <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                    </svg>
+                    <span>WhatsApp</span>
+                </a>
+
+                <!-- INSTAGRAM -->
+                <a href="#" class="flex items-center justify-center space-x-2 border-2 border-brandRed text-brandRed py-3 rounded-full font-bold text-xs transition-all hover:bg-brandRed hover:text-white cursor-pointer">
+                    <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37zM17.5 6.5h.01"/>
+                    </svg>
+                    <span>Instagram</span>
+                </a>
+
+                <!-- SHOPEEFOOD -->
+                <a href="#" class="flex items-center justify-center space-x-2 border-2 border-brandRed text-brandRed py-3 rounded-full font-bold text-xs transition-all hover:bg-brandRed hover:text-white cursor-pointer">
+                    <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+                        <path d="M3 6h18M16 10a4 4 0 0 1-8 0"/>
+                    </svg>
+                    <span>ShopeeFood</span>
+                </a>
+
+                <!-- TIKTOK -->
+                <a href="#" class="flex items-center justify-center space-x-2 border-2 border-brandRed text-brandRed py-3 rounded-full font-bold text-xs transition-all hover:bg-brandRed hover:text-white cursor-pointer">
+                    <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+                    </svg>
+                    <span>TikTok</span>
+                </a>
+            </div>
+
+            <!-- GOOGLE MAPS -->
+            <a href="#" class="flex items-center justify-center space-x-2 bg-charcoal text-white py-3.5 rounded-full font-bold shadow-md transition-all hover:bg-black cursor-pointer text-xs">
+                <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span>Petunjuk Arah (Google Maps)</span>
+            </a>
+
+        </div>
+
+        <!-- Footer Info (Crimson Kitchen aesthetic) -->
+        <div class="text-center z-10 flex flex-col items-center">
+            <div class="h-[1px] w-24 bg-brandRed opacity-30 mb-3"></div>
+            <p class="text-[10px] font-semibold opacity-70 tracking-widest uppercase">JL. KEMANG RAYA NO. 45, JAKARTA</p>
+            <p class="text-[8px] opacity-40 uppercase tracking-wider mt-1">Buka Setiap Hari: 11:00 — 22:00</p>
+        </div>
+
+    </div>
+
+    <!-- INTERACTIVE MENU MODAL -->
+    <div id="menuModal" class="fixed inset-0 bg-charcoal/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="bg-cream-light w-full max-w-md rounded-3xl border-2 border-brandRed p-6 relative max-h-[85vh] flex flex-col shadow-2xl transition-transform duration-300 transform scale-95" id="menuContent">
+            
+            <!-- Fine borders inside modal -->
+            <div class="absolute inset-2 border border-brandRed/20 rounded-[20px] pointer-events-none"></div>
+
+            <!-- Header -->
+            <div class="flex justify-between items-center pb-4 border-b border-brandRed/15 z-10">
+                <div>
+                    <h2 class="font-serif text-2xl font-bold text-brandRed">Daftar Menu</h2>
+                    <p class="text-[10px] uppercase tracking-wider text-charcoal/60">Pilihan Spesial Rasa & Bara</p>
+                </div>
+                <button onclick="closeMenu()" class="w-9 h-9 flex items-center justify-center rounded-full bg-cream-medium/40 border border-brandRed/15 text-brandRed hover:bg-brandRed hover:text-cream-light transition-all">
+                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Category Tabs -->
+            <div class="flex gap-1.5 overflow-x-auto py-3 border-b border-brandRed/10 z-10 scrollbar-none">
+                <button onclick="switchTab('all')" id="tab-all" class="tab-btn px-4 py-1.5 text-xs font-semibold rounded-full transition-all duration-200 bg-brandRed text-cream-light shadow-sm">Semua</button>
+                <button onclick="switchTab('grill')" id="tab-grill" class="tab-btn px-4 py-1.5 text-xs font-semibold rounded-full transition-all duration-200 bg-cream-medium/30 text-charcoal hover:bg-cream-medium/60">Bara Grill</button>
+                <button onclick="switchTab('mains')" id="tab-mains" class="tab-btn px-4 py-1.5 text-xs font-semibold rounded-full transition-all duration-200 bg-cream-medium/30 text-charcoal hover:bg-cream-medium/60">Lauk Tradisi</button>
+                <button onclick="switchTab('drinks')" id="tab-drinks" class="tab-btn px-4 py-1.5 text-xs font-semibold rounded-full transition-all duration-200 bg-cream-medium/30 text-charcoal hover:bg-cream-medium/60">Minuman</button>
+            </div>
+
+            <!-- Menu Item List -->
+            <div class="flex-1 overflow-y-auto py-4 space-y-4 custom-scrollbar z-10 pr-1">
+                
+                <!-- Sate Bara Premium -->
+                <div class="menu-item border-b border-brandRed/10 pb-3" data-category="grill">
+                    <div class="flex justify-between items-start gap-4 mb-1">
+                        <h3 class="text-sm font-bold text-charcoal font-serif">Sate Bara Premium (Campur)</h3>
+                        <span class="text-xs font-bold text-brandRed whitespace-nowrap bg-brandRed/5 px-2 py-0.5 rounded">Rp 48.000</span>
+                    </div>
+                    <p class="text-[11px] text-charcoal/70 leading-normal mb-1.5">3 Sate Sapi & 3 Sate Kambing lembut dimarinasi rempah rahasia, dibakar di atas bara batok kelapa asli.</p>
+                    <span class="text-[9px] bg-brandRed/10 text-brandRed font-semibold px-2 py-0.5 rounded-full uppercase tracking-wider">Terlaris</span>
+                </div>
+
+                <!-- Ayam Bakar Rasa -->
+                <div class="menu-item border-b border-brandRed/10 pb-3" data-category="grill">
+                    <div class="flex justify-between items-start gap-4 mb-1">
+                        <h3 class="text-sm font-bold text-charcoal font-serif">Ayam Bakar Rasa Kelapa Madu</h3>
+                        <span class="text-xs font-bold text-brandRed whitespace-nowrap bg-brandRed/5 px-2 py-0.5 rounded">Rp 38.000</span>
+                    </div>
+                    <p class="text-[11px] text-charcoal/70 leading-normal">Paha ayam pejantan segar diungkep bumbu kelapa muda dan madu hutan karamel, dibakar perlahan.</p>
+                </div>
+
+                <!-- Iga Bakar Madu -->
+                <div class="menu-item border-b border-brandRed/10 pb-3" data-category="grill">
+                    <div class="flex justify-between items-start gap-4 mb-1">
+                        <h3 class="text-sm font-bold text-charcoal font-serif">Iga Bakar Madu Jeruk Purut</h3>
+                        <span class="text-xs font-bold text-brandRed whitespace-nowrap bg-brandRed/5 px-2 py-0.5 rounded">Rp 65.000</span>
+                    </div>
+                    <p class="text-[11px] text-charcoal/70 leading-normal mb-1.5">Iga sapi premium berbalut saus tiram madu harum daun jeruk. Sangat empuk lepas dari tulang.</p>
+                    <span class="text-[9px] bg-brandRed/10 text-brandRed font-semibold px-2 py-0.5 rounded-full uppercase tracking-wider">Premium</span>
+                </div>
+
+                <!-- Nasi Bakar Cumi Kemangi -->
+                <div class="menu-item border-b border-brandRed/10 pb-3" data-category="mains">
+                    <div class="flex justify-between items-start gap-4 mb-1">
+                        <h3 class="text-sm font-bold text-charcoal font-serif">Nasi Bakar Cumi Kemangi</h3>
+                        <span class="text-xs font-bold text-brandRed whitespace-nowrap bg-brandRed/5 px-2 py-0.5 rounded">Rp 28.000</span>
+                    </div>
+                    <p class="text-[11px] text-charcoal/70 leading-normal">Nasi gurih harum kemangi diisi tumis cumi pedas berlimpah, dibungkus daun pisang lalu dibakar.</p>
+                </div>
+
+                <!-- Es Teh Sereh Nipis -->
+                <div class="menu-item border-b border-brandRed/10 pb-3" data-category="drinks">
+                    <div class="flex justify-between items-start gap-4 mb-1">
+                        <h3 class="text-sm font-bold text-charcoal font-serif">Es Teh Sereh Nipis</h3>
+                        <span class="text-xs font-bold text-brandRed whitespace-nowrap bg-brandRed/5 px-2 py-0.5 rounded">Rp 12.000</span>
+                    </div>
+                    <p class="text-[11px] text-charcoal/70 leading-normal">Seduhan teh hitam organik premium, batang sereh segar geprek, dan perasan jeruk nipis asli.</p>
+                </div>
+
+                <!-- Es Kelapa Jeruk Selasih -->
+                <div class="menu-item border-b border-brandRed/10 pb-3" data-category="drinks">
+                    <div class="flex justify-between items-start gap-4 mb-1">
+                        <h3 class="text-sm font-bold text-charcoal font-serif">Es Kelapa Jeruk Selasih</h3>
+                        <span class="text-xs font-bold text-brandRed whitespace-nowrap bg-brandRed/5 px-2 py-0.5 rounded">Rp 18.000</span>
+                    </div>
+                    <p class="text-[11px] text-charcoal/70 leading-normal">Daging kelapa muda lembut, perasan jeruk murni, sirup kelapa, dan taburan biji selasih dingin.</p>
+                </div>
+
+            </div>
+
+            <!-- Bottom CTA inside Modal -->
+            <div class="pt-3 border-t border-brandRed/15 text-center z-10">
+                <button onclick="closeMenu()" class="w-full bg-brandRed text-cream-light font-semibold py-3 px-4 rounded-full text-xs hover:bg-brandRed-dark transition-all flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                    </svg>
+                    Hubungi WhatsApp Kami
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Javascript for modal inside standalone html -->
+    <script>
+        function openMenu() {
+            const modal = document.getElementById('menuModal');
+            const content = document.getElementById('menuContent');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            content.classList.remove('scale-95');
+            content.classList.add('scale-100');
+        }
+
+        function closeMenu() {
+            const modal = document.getElementById('menuModal');
+            const content = document.getElementById('menuContent');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            content.classList.remove('scale-100');
+            content.classList.add('scale-95');
+        }
+
+        function switchTab(category) {
+            // Update tabs UI
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-brandRed', 'text-cream-light', 'shadow-sm');
+                btn.classList.add('bg-cream-medium/30', 'text-charcoal');
+            });
+            const activeBtn = document.getElementById('tab-' + category);
+            activeBtn.classList.remove('bg-cream-medium/30', 'text-charcoal');
+            activeBtn.classList.add('bg-brandRed', 'text-cream-light', 'shadow-sm');
+
+            // Filter items
+            document.querySelectorAll('.menu-item').forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
